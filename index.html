@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>💰 Lucro do Chefe - Calculadora de Taxas Marketplace 2026</title>
+    <meta name="description" content="A melhor calculadora de lucro para Shopee, Mercado Livre e Amazon em 2026. Calcule taxas, comissões e margem líquida de forma 100% editável e grátis.">
+    <meta name="keywords" content="calculadora shopee 2026, taxas mercado livre hoje, calcular lucro amazon, lucro das vendas, taxas marketplace 2026">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Lucro do Chefe",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "description": "Calculadora universal de lucro para vendedores de marketplace com taxas editáveis."
+    }
+    </script>
+
+    <style>
+        :root {
+            --shopee: #ee4d2d; --ml: #fff159; --amazon: #232f3e;
+            --primary: #764ba2; --secondary: #667eea;
+        }
+        body { background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; margin: 0; color: #333; }
+        .card { background: #ffffff; padding: 30px; border-radius: 24px; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); z-index: 2; }
+        h1 { text-align: center; font-size: 28px; margin: 0; color: #1a1a1a; }
+        .subtitle { text-align: center; color: #666; font-size: 13px; margin-bottom: 25px; font-weight: 500; }
+        
+        label { display: block; margin: 15px 0 5px; font-weight: 600; color: #444; font-size: 14px; }
+        input { width: 100%; padding: 15px; border: 2px solid #edf2f7; border-radius: 12px; box-sizing: border-box; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1); }
+        
+        .grid { display: flex; gap: 12px; }
+        .grid div { flex: 1; }
+
+        .btns-title { font-size: 11px; font-weight: 800; color: #aaa; text-transform: uppercase; text-align: center; margin: 20px 0 10px; letter-spacing: 1px; }
+        .btns-plataforma { display: flex; gap: 8px; margin-bottom: 20px; }
+        .btn-plat { flex: 1; padding: 12px 5px; border: none; border-radius: 10px; color: white; cursor: pointer; font-weight: bold; font-size: 10px; transition: 0.2s; }
+        .btn-plat:hover { filter: brightness(1.1); }
+        
+        .btn-calc { width: 100%; padding: 18px; background: #1a1a1a; color: white; border: none; border-radius: 12px; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-calc:hover { background: #000; transform: translateY(-2px); }
+
+        .res { margin-top: 25px; padding: 20px; border-radius: 16px; background: #f0fff4; border: 2px solid #38a169; display: none; text-align: center; animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        #lucro-val { font-size: 38px; font-weight: 900; color: #22543d; margin: 5px 0; }
+        .margem-tag { display: inline-block; padding: 6px 16px; background: #38a169; color: white; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        
+        .content-area { max-width: 400px; width: 100%; margin-top: 30px; color: white; }
+        .faq-item { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        .faq-item h3 { margin: 0 0 5px; font-size: 15px; color: #fff; }
+        .faq-item p { margin: 0; font-size: 13px; color: #ddd; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💰 Lucro do Chefe</h1>
+    <div class="subtitle">Calculadora de Vendas 2026</div>
+
+    <label>Valor da Venda (R$)</label>
+    <input type="number" id="venda" placeholder="Ex: 199.90" step="0.01">
+
+    <label>Custo (Produto + Frete + Embalagem)</label>
+    <input type="number" id="custo" placeholder="0.00" step="0.01">
+
+    <div class="grid">
+        <div>
+            <label>Taxa %</label>
+            <input type="number" id="porcentagem" value="20" step="0.1">
+        </div>
+        <div>
+            <label>Taxa Fixa R$</label>
+            <input type="number" id="fixo" value="4.00" step="0.01">
+        </div>
+    </div>
+
+    <div class="btns-title">Atalhos Marketplace 2026</div>
+    <div class="btns-plataforma">
+        <button class="btn-plat" style="background: var(--shopee)" onclick="set(20, 4)">Shopee</button>
+        <button class="btn-plat" style="background: var(--ml); color: #333" onclick="set(14, 6.5)">ML Cláss</button>
+        <button class="btn-plat" style="background: var(--amazon)" onclick="set(15, 2)">Amazon</button>
+    </div>
+
+    <button class="btn-calc" onclick="calcular()">CALCULAR AGORA</button>
+
+    <div id="resultado" class="res">
+        <div style="font-size: 14px; color: #2f855a; font-weight: 600;">Seu Lucro Líquido:</div>
+        <div id="lucro-val">R$ 0,00</div>
+        <div class="margem-tag" id="margem-val">Margem: 0%</div>
+        <button style="background:#25d366; color:white; border:none; width:100%; padding:12px; border-radius:10px; margin-top:15px; font-weight:bold; cursor:pointer;" onclick="compartilhar()">📲 Compartilhar Resultado</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <div class="faq-item">
+        <h3>Como calcular lucro na Shopee em 2026?</h3>
+        <p>Use o valor de venda menos o custo do produto, a taxa de comissão (média 20%) e a taxa fixa por item vendido.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Qual a taxa do Mercado Livre Clássico?</h3>
+        <p>Em 2026, a taxa média é de 14% mais um valor fixo por unidade para produtos abaixo de R$ 79,00.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Dica do Chefe:</h3>
+        <p>Não esqueça de somar o custo da embalagem e a nota fiscal no campo "Custo" para ter a margem real!</p>
+    </div>
+</div>
+
+<script>
+    function set(p, f) {
+        document.getElementById('porcentagem').value = p;
+        document.getElementById('fixo').value = f;
+    }
+
+    function calcular() {
+        const v = parseFloat(document.getElementById('venda').value) || 0;
+        const c = parseFloat(document.getElementById('custo').value) || 0;
+        const p = parseFloat(document.getElementById('porcentagem').value) || 0;
+        const f = parseFloat(document.getElementById('fixo').value) || 0;
+
+        if (v <= 0) {
+            alert("Chefe, falta o valor da venda!");
+            return;
+        }
+
+        const descontoTaxa = v * (p / 100);
+        const lucro = v - c - descontoTaxa - f;
+        const margem = (lucro / v) * 100;
+
+        document.getElementById('lucro-val').innerText = "R$ " + lucro.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('margem-val').innerText = "Margem: " + margem.toFixed(1) + "%";
+        document.getElementById('resultado').style.display = 'block';
+        
+        // Efeito de scroll suave para o resultado
+        setTimeout(() => {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }, 100);
+    }
+
+    function compartilhar() {
+        const msg = encodeURIComponent("Bah, vivente! Usa essa calculadora aqui pra não levar prejuízo nas taxas: ");
+        window.open("https://api.whatsapp.com/send?text=" + msg + window.location.href);
+    }
+</script>
+
+</body>
+</html>
